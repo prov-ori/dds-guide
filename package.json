@@ -1,0 +1,10 @@
+{
+  "name": "dds-guide",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Interactive Russian Drug Dealer Simulator 2 walkthrough and reference guide",
+  "scripts": {
+    "start": "node server.cjs",
+    "check": "node --check app.js && node --check data.js && node --check expansion.js && node --check server.cjs"
+  }
+}

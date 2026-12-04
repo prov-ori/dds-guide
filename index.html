@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#111a18">
+ <meta name="description" content="Пошаговый интерактивный гайд по Drug Dealer Simulator 2: от первого заказа до финала. Главы, выбор ветки, поиск, чек-лист и сохранение прогресса.">
+ <title>DDS2 — Путеводитель по Isla Sombra</title>
+ <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="edition2.css?v=2">
+ <script src="data.js?v=2" defer></script><script src="expansion.js?v=2" defer></script><script src="app.js?v=2" defer></script>
+</head>
+<body>
+<a class="skip" href="#guide">К прохождению</a>
+<header class="topbar">
+ <a href="#" class="brand" aria-label="DDS2, начало страницы">DDS<span>//</span>2 <small>ISLA SOMBRA FIELD GUIDE</small></a>
+ <nav aria-label="Основные разделы"><a href="#guide">Прохождение</a><a href="#handbook">Справочник</a><a href="#tools">Инструменты</a><a href="#diagnostic">Если застрял</a></nav>
+ <button class="sources-btn" data-dialog="sources">Об источниках</button>
+</header>
+<main>
+ <section class="hero" aria-labelledby="hero-title">
+  <div class="hero-art" role="img" aria-label="Персонажи Drug Dealer Simulator 2, официальная иллюстрация Steam"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content"><div class="eyebrow"><span class="mini-line"></span>DRUG DEALER SIMULATOR 2 / РУКОВОДСТВО НА РУССКОМ</div>
+  <h1 id="hero-title">ОТ ПЕРВОЙ СДЕЛКИ<br>ДО <em>ИМПЕРИИ.</em></h1>
+  <p>От первых заказов до финала: маршрут основной истории, подробные действия и справочник для сложных ситуаций. Всё нужное для следующего шага — в одном месте.</p>
+  <div class="hero-buttons"><button class="primary" id="start">Начать прохождение</button><button class="secondary" id="continue">Продолжить с моего шага</button></div>
+  <div class="hero-meta"><span><b id="chapter-total">14</b> разделов</span><span><b id="step-total">—</b> шага с альтернативами</span><span>Чек-лист с автосохранением</span></div></div>
+  <div class="art-label">ISLA SOMBRA <span>ПЛАНИРУЙ. РАЗВИВАЙСЯ. ПРОХОДИ.</span></div>
+ </section>
+ <div class="intro-strip"><span class="label">РАСШИРЕННАЯ РЕДАКЦИЯ 2</span><p>Базовая игра · ориентир PC · без Casino DLC. Старые отметки сохраняются. <button data-dialog="scope" class="text-button">Что добавлено и как читать</button></p><span class="checked-date">Источники проверены 04.12.2026</span></div>
+ <section class="route-overview wrapper" aria-labelledby="route-title">
+  <div class="section-heading"><div><div class="eyebrow">ВАШ МАРШРУТ</div><h2 id="route-title">От бункера до финальных титров</h2></div><p>Выберите этап. Идите в своём темпе.</p></div>
+  <div class="route-rail" id="route-rail"></div>
+ </section>
+ <section class="quick-start wrapper" aria-label="Быстрый доступ"><button data-jump="archipelago-extra-diy"><span>НОВИЧКУ</span>DIY-стол и первый спецзаказ</button><button data-jump="archipelago-11"><span>РАЗВИТИЕ</span>Как запустить первого дилера</button><button data-jump="workshop-queue"><span>АВТОМАТИЗАЦИЯ</span>Почему одного стола мало</button><a href="#diagnostic"><span>ПОМОЩЬ</span>Найти причину остановки</a></section>
+ <section class="workspace wrapper" id="guide" aria-label="Интерактивное прохождение">
+  <aside class="sidebar">
+   <div class="progress-box"><div class="eyebrow" id="progress-label">ПРОГРЕСС МАРШРУТА</div><div class="progress-number"><strong id="progress-pct">0<span>%</span></strong><span id="progress-count">0 шагов</span></div><div class="progress-track"><i id="progress-bar"></i></div><p id="save-status">Сохраняется в этом браузере</p><small id="extra-progress"></small><button id="resume" class="full secondary small">К следующему шагу</button></div>
+   <div class="sidebar-title">ГЛАВЫ ПРОХОЖДЕНИЯ</div><nav id="chapters" aria-label="Главы"></nav>
+   <button id="settings" class="settings-button">⚙ Настроить маршрут</button>
+   <div class="sidebar-bottom"><button id="export">Скачать прогресс</button><button id="import">Загрузить прогресс</button><input id="import-file" type="file" accept="application/json,.json" hidden><button id="print">Распечатать гайд</button></div>
+  </aside>
+  <div class="guide-main">
+   <div class="guide-toolbar"><label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="1.7"/></svg><input id="search" type="search" placeholder="Найти задание, персонажа или проблему…" aria-label="Поиск по всем шагам"><kbd>/</kbd></label><select id="filter" aria-label="Фильтр шагов"><option value="all">Все шаги</option><option value="todo">Не выполнено</option><option value="saved">Закладки</option><option value="done">Выполнено</option></select></div>
+   <div id="chapter-body"></div>
+   <div class="chapter-navigation" id="chapter-navigation"></div>
+   <div class="notes"><label for="chapter-notes"><span>МОЙ ПОЛЕВОЙ БЛОКНОТ</span><small>План закупок, оставшиеся задачи, свои наблюдения</small></label><textarea id="chapter-notes" rows="3" placeholder="Например: купить инструменты перед следующей поездкой…"></textarea><small>Заметка к выбранной главе. Сохраняется автоматически.</small></div>
+  </div>
+ </section>
+ <section class="handbook wrapper" id="handbook"><div class="section-heading"><div><div class="eyebrow">НЕ ИЩИТЕ ПО ВСЕЙ СТРАНИЦЕ</div><h2>Кто, где и зачем</h2></div><p>Каталог контактов и ориентиров.<br>Кнопка открывает нужное место гайда.</p></div><label class="directory-search">Найти район или персонажа<input id="directory-search" type="search" placeholder="Например: Кира, Marco, лагерь…"></label><div class="directory-grid" id="directory-grid"></div><p class="reference-note">Это навигатор по тексту, а не географическая карта с точными координатами.</p><details class="reference-panel"><summary>Известные специальные клиенты по районам</summary><p>Список из руководства сообщества. Имена могут различаться при замене клиентов и между версиями. Проверяйте сам заказ. Не каждый специальный клиент является сотрудником.</p><div class="table-scroll"><table><thead><tr><th>Район</th><th>Имена для поиска</th></tr></thead><tbody id="special-clients-table"></tbody></table></div><div class="chapter-sources" id="special-source"></div></details><details class="reference-panel"><summary>Словарь: что означают термины интерфейса</summary><dl id="glossary"></dl></details></section>
+ <section class="mechanics wrapper" id="mechanics"><div class="section-heading"><div><div class="eyebrow">РАЗОБРАТЬСЯ В ОСНОВАХ</div><h2>Игра становится проще,<br>когда понятны её правила.</h2></div><p>Короткие объяснения механик.<br>Открывайте нужное по ходу игры.</p></div><div class="mechanics-grid" id="mechanics-grid"></div></section>
+ <section class="tools wrapper" id="tools"><div class="section-heading"><div><div class="eyebrow">БЕЗ ЛИШНИХ ПОДСЧЁТОВ</div><h2>Планировщик поставки</h2></div><p>Для любых игровых предметов.<br>Все значения вводите из своей версии игры.</p></div>
+  <div class="calculator"><div class="calc-inputs"><label>Сколько нужно, шт.<input id="calc-required" type="number" min="0" max="1000000000" value="550"></label><label>Уже есть, шт.<input id="calc-owned" type="number" min="0" max="1000000000" value="50"></label><label>Можете перевезти за рейс<input id="calc-capacity" type="number" min="1" max="1000000000" value="80"></label><label>Цена одного предмета, B<input id="calc-price" type="number" min="0" max="1000000000" value="100"></label></div><div class="calc-results" aria-live="polite"><div><small>ОСТАЛОСЬ СОБРАТЬ</small><strong id="calc-remaining">500 <span>шт.</span></strong></div><div><small>РЕЙСОВ НА ОСТАТОК</small><strong id="calc-trips">7</strong></div><div><small>ПЛАНОВЫЕ ЗАТРАТЫ</small><strong id="calc-cost">50 000 <span>B</span></strong></div></div><p class="calc-note" id="calc-note">Примерные вводные для расчёта, а не требования задания. Не включает транспорт, комиссию и ежедневные расходы.</p></div>
+ </section>
+ <section class="budget-section wrapper" aria-labelledby="budget-title"><div class="section-heading"><div><div class="eyebrow">ВЫРУЧКА ЕЩЁ НЕ СВОБОДНЫЕ ДЕНЬГИ</div><h2 id="budget-title">Можно ли позволить себе расширение?</h2></div><p>Планирование по вашим расходам.<br>Резерв — рекомендация, не условие квеста.</p></div><div class="calculator"><div class="calc-inputs"><label>Доступный бюджет, B<input id="budget-cash" type="number" min="0" max="1000000000" value="500000"></label><label>Обязательные расходы за день, B<input id="budget-daily" type="number" min="0" max="1000000000" value="30000"></label><label>Дней резерва<input id="budget-days" type="number" min="0" max="3650" value="3"></label><label>Ближайшая закупка, B<input id="budget-restock" type="number" min="0" max="1000000000" value="100000"></label></div><div class="calc-results" aria-live="polite"><div><small>РЕЗЕРВ НА СОДЕРЖАНИЕ</small><strong id="budget-reserve">—</strong></div><div><small>СВОБОДНО НА РАСШИРЕНИЕ</small><strong id="budget-free">—</strong></div><div><small>НЕХВАТКА ДО ПЛАНА</small><strong id="budget-gap">—</strong></div></div><p class="calc-note" id="budget-note">Сумма относится к выбранному вами бюджету; калькулятор не объединяет автоматически Wealth и наличные.</p></div></section>
+ <section class="diagnostic wrapper" id="diagnostic"><div class="section-heading"><div><div class="eyebrow">РАЗБЕРИТЕ ПРОБЛЕМУ ПО ПОРЯДКУ</div><h2>На чём вы застряли?</h2></div><p>Сначала простые проверки,<br>потом возврат к нужному шагу.</p></div><label class="diagnostic-label">Выберите ситуацию<select id="diagnostic-select"><option value="story">Не появляется следующее задание</option><option value="dealer">Дилер не приносит денег</option><option value="craft">Станок не видит предметы</option><option value="money">Не проходит оплата или мало денег</option><option value="camp">Попал в трудовой лагерь</option><option value="cargo">Контейнер не закрывает задачу</option></select></label><div id="diagnostic-result" aria-live="polite"></div></section>
+ <section class="faq wrapper" id="faq"><div class="section-heading"><div><div class="eyebrow">ЕСЛИ ЧТО-ТО ПОШЛО НЕ ТАК</div><h2>Сначала проверьте это.</h2></div><p>Частые причины остановки прогресса.</p></div><div id="faq-list"></div></section>
+ <section class="closing wrapper"><div><div class="eyebrow">НЕ НУЖНО ЗАПОМИНАТЬ ВСЁ СРАЗУ</div><h2>Одна цель.<br>Один следующий шаг.</h2><p>Возвращайтесь к своему маршруту, отмечайте сделанное<br>и оставляйте заметки по ходу игры.</p></div><button class="primary" id="bottom-resume">Продолжить прохождение</button></section>
+</main>
+<footer class="wrapper"><a href="#" class="brand">DDS<span>//</span>2</a><p>Неофициальный фанатский гайд. Игровые механики относятся только к DDS2.<br>Иллюстрация: официальный Steam-арт игры. Права на игру принадлежат правообладателям.</p><button data-dialog="sources">Источники и оговорки</button></footer>
+<dialog id="modal"><div class="modal-top"><span class="eyebrow" id="modal-kicker">ПОЛЕВОЕ РУКОВОДСТВО</span><button id="close-modal" aria-label="Закрыть окно">✕</button></div><div id="modal-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><div class="noscript">Для интерактивного гайда включите JavaScript. Страница использует его для глав, поиска и чек-листа.</div></noscript>
+</body></html>
